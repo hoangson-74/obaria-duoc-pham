@@ -350,7 +350,7 @@
       }
     ];
 
-    const renderLoc = () => {
+    const renderLoc = (showAll) => {
       const city = selCity ? selCity.value : 'all';
       const chan = selChan ? selChan.value : 'all';
       const filtered = LOC_DATA.filter(item => {
@@ -358,19 +358,21 @@
         const matchChan = chan === 'all' || item.channel === chan;
         return matchCity && matchChan;
       });
-      const list = filtered.length ? filtered : LOC_DATA.slice(0, 3);
+      const isDefault = city === 'all' && chan === 'all' && !showAll;
+      const list = isDefault ? LOC_DATA.slice(0, 2) : (filtered.length ? filtered : LOC_DATA.slice(0, 3));
       if (resBox) {
-        resBox.innerHTML = list.map(item => `<div class="dp-loc-res-card"><b>${item.title}</b><p>${item.desc}</p></div>`).join('');
+        resBox.innerHTML = list.map(item => `<div class="dp-loc-res-card"><b>${item.title}</b><p>${item.desc}</p></div>`).join('')
+          + (isDefault ? `<div style="text-align:center;margin-top:4px"><a href="${ROOT}diem-ban/index.html" style="font-size:13px;font-weight:700;color:var(--xanh)">Xem toàn bộ hệ thống phân phối chính hãng →</a></div>` : '');
       }
     };
 
     locForm.addEventListener('submit', e => {
       e.preventDefault();
-      renderLoc();
+      renderLoc(true);
     });
-    if (selCity) selCity.addEventListener('change', renderLoc);
-    if (selChan) selChan.addEventListener('change', renderLoc);
-    renderLoc();
+    if (selCity) selCity.addEventListener('change', () => renderLoc(true));
+    if (selChan) selChan.addEventListener('change', () => renderLoc(true));
+    renderLoc(false);
   }
 
   /* ===== 10. GIỎ HÀNG, PDP THƯ VIỆN ẢNH, GÓI COMBO, THANH TOÁN ===== */
@@ -573,5 +575,64 @@
         `;
       }
     } catch {}
+  }
+
+  /* ===== 11. THANH TRƯỢT LOGO BÁO CHÍ CHUẨN DUOCTINPHONG.COM ===== */
+  const pressTrack = document.getElementById('dp-press-track');
+  if (pressTrack) {
+    const slides = [...pressTrack.querySelectorAll('.dp-press-slide')];
+    const prevBtn = document.getElementById('dp-press-prev');
+    const nextBtn = document.getElementById('dp-press-next');
+    const dotsWrap = document.getElementById('dp-press-dots');
+    let pIdx = 0, pTimer = null;
+
+    const perView = () => (window.innerWidth <= 991 ? 2 : 4);
+    const maxStep = () => Math.max(0, slides.length - perView());
+
+    const buildDots = () => {
+      if (!dotsWrap) return;
+      const steps = maxStep() + 1;
+      dotsWrap.innerHTML = Array.from({ length: steps }, (_, i) =>
+        `<button type="button" class="dp-press-dot${i === pIdx ? ' dang' : ''}" data-pi="${i}" aria-label="Nhóm báo chí ${i + 1}"></button>`
+      ).join('');
+      dotsWrap.querySelectorAll('.dp-press-dot').forEach(d => {
+        d.addEventListener('click', () => goPress(+d.dataset.pi));
+      });
+    };
+
+    const goPress = idx => {
+      const mx = maxStep();
+      pIdx = idx > mx ? 0 : (idx < 0 ? mx : idx);
+      const stepPct = 100 / perView();
+      pressTrack.style.transform = `translateX(-${(pIdx * stepPct).toFixed(4)}%)`;
+      if (dotsWrap) {
+        dotsWrap.querySelectorAll('.dp-press-dot').forEach((d, i) => d.classList.toggle('dang', i === pIdx));
+      }
+    };
+
+    const restartAuto = () => {
+      clearInterval(pTimer);
+      if (!reduced) pTimer = setInterval(() => goPress(pIdx + 1), 4200);
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { goPress(pIdx - 1); restartAuto(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { goPress(pIdx + 1); restartAuto(); });
+    window.addEventListener('resize', () => {
+      if (pIdx > maxStep()) pIdx = maxStep();
+      buildDots();
+      goPress(pIdx);
+    });
+
+    buildDots();
+    goPress(0);
+    restartAuto();
+  }
+
+  /* ===== 12. NÚT LÊN ĐẦU TRANG CẠNH PHẢI ===== */
+  const backTop = document.getElementById('dp-back-top');
+  if (backTop) {
+    backTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
   }
 })();
