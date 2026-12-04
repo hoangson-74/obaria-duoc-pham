@@ -1,0 +1,13 @@
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.obaria\.com$ [NC]
+RewriteRule ^(.*)$ https://obaria.com/$1 [L,R=301]
+
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+RewriteRule ^(.*)index\.html$ https://obaria.com/$1 [R=301,L]
+
+RewriteRule ^san-pham/kem-duong-hong-vung-kin/?$ /san-pham/kem-lam-hong-vung-kin/ [R=301,L]
+RewriteRule ^san-pham/kem-tay-long/?$ /san-pham/bo-san-pham-tay-long/ [R=301,L]
+RewriteRule ^shop/?$ /san-pham/ [R=301,L]
+RewriteRule ^hoi-dap/?$ /faq-cau-hoi-thuong-gap/ [R=301,L]
+RewriteRule ^tai-khoan/?$ /lien-he/ [R=301,L]
