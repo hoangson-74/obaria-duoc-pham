@@ -1,25 +1,26 @@
 /* ==========================================================================
-   UMIBIO · OBARIA — SCIENCE FOR INTIMATE CARE (REBUILD FROM SCRATCH)
-   Phong cách: Obsidian Luxury Cosmeceutical theo tinh thần thevigocorp.com
+   UMIBIO · OBARIA — BOTANICAL LUXURY COSMECEUTICAL (THẢO MỘC THIÊN NHIÊN)
+   Kiến trúc thevigocorp.com hòa quyện sắc Xanh Thảo Mộc & Vàng Cúc La Mã
    ========================================================================== */
 
 :root {
-  --bg: #000000;
-  --bg-deep: #040B0C;
-  --bg-nebula: #061416;
-  --surface: rgba(255, 255, 255, 0.04);
-  --surface-hover: rgba(255, 255, 255, 0.08);
-  --ink: #FFFFFF;
-  --ink-soft: rgba(255, 255, 255, 0.78);
-  --ink-muted: rgba(255, 255, 255, 0.52);
-  --line: rgba(255, 255, 255, 0.14);
-  --line-accent: rgba(16, 185, 154, 0.42);
-  --accent: #10B99A;
-  --accent-bright: #2DD4B8;
-  --accent-deep: #0B7A67;
-  --cobalt: #0D6EFD;
-  --gold: #D5B170;
-  --gold-soft: #E9CE96;
+  --bg: #132B20;
+  --bg-deep: #0E2118;
+  --bg-nebula: #1A3A2B;
+  --bg-canopy: #224936;
+  --surface: rgba(246, 243, 234, 0.045);
+  --surface-hover: rgba(246, 243, 234, 0.09);
+  --ink: #F8F6EF;
+  --ink-soft: rgba(246, 243, 234, 0.82);
+  --ink-muted: rgba(224, 233, 222, 0.64);
+  --line: rgba(228, 238, 226, 0.16);
+  --line-accent: rgba(143, 212, 164, 0.44);
+  --accent: #4E9A6F;
+  --accent-bright: #8FD4A4;
+  --accent-deep: #24573D;
+  --cobalt: #3B825D;
+  --gold: #DFC081;
+  --gold-soft: #F1DCAD;
   --obaria-red: #B22329;
   --container: 1240px;
   --font-display: 'Raleway', 'Be Vietnam Pro', system-ui, sans-serif;
@@ -33,7 +34,7 @@
 
 ::selection {
   background: var(--accent);
-  color: #000;
+  color: #0E2118;
 }
 
 html {
@@ -108,18 +109,30 @@ button {
   pointer-events: none;
 }
 
-/* Nền không gian sao tinh tế đặc trưng thevigocorp.com */
+/* Nền rừng thảo mộc sương nắng thanh dịu chuẩn thiên nhiên cao cấp */
 .vg-cosmic {
   position: relative;
   background:
-    radial-gradient(ellipse 68% 55% at 50% 44%, rgba(12, 92, 86, 0.24) 0%, rgba(4, 18, 22, 0.65) 54%, #000000 100%),
-    radial-gradient(circle at 18% 25%, rgba(255, 255, 255, 0.16) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 82% 72%, rgba(45, 212, 184, 0.28) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 42% 84%, rgba(255, 255, 255, 0.14) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 67% 18%, rgba(213, 177, 112, 0.22) 0 1px, transparent 1.5px),
-    #020708;
-  background-size: 100% 100%, 170px 170px, 230px 230px, 190px 190px, 290px 290px, 100% 100%;
+    radial-gradient(ellipse 72% 58% at 50% 42%, rgba(78, 154, 111, 0.28) 0%, rgba(28, 62, 46, 0.62) 52%, #142D21 100%),
+    radial-gradient(circle at 22% 24%, rgba(241, 220, 173, 0.18) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 80% 72%, rgba(143, 212, 164, 0.24) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 42% 84%, rgba(248, 246, 239, 0.14) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 67% 18%, rgba(223, 192, 129, 0.22) 0 1.3px, transparent 2.2px),
+    #153023;
+  background-size: 100% 100%, 190px 190px, 250px 250px, 210px 210px, 310px 310px, 100% 100%;
 }
+
+/* Họa tiết cành thảo mộc nét mảnh sang trọng đặt chìm ở góc nền */
+.vg-botanical-art {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.16;
+  width: clamp(220px, 26vw, 390px);
+  height: auto;
+}
+.vg-botanical-art.top-right { top: 54px; right: -24px; }
+.vg-botanical-art.bottom-left { bottom: -18px; left: -24px; transform: rotate(180deg); }
 
 /* ==========================================================================
    NÚT BẤM & CON DẤU XOAY TRÒN ĐẶC TRƯNG THEVIGOCORP.COM
@@ -144,35 +157,35 @@ button {
 }
 
 .vg-btn-primary {
-  background: linear-gradient(90deg, #0E8F79 0%, #14B89A 100%);
-  color: #fff;
-  box-shadow: 0 10px 28px rgba(16, 185, 154, 0.3);
+  background: linear-gradient(90deg, #2C6E4B 0%, #4C9A6E 100%);
+  color: #FAF8F2;
+  box-shadow: 0 10px 28px rgba(44, 110, 75, 0.36);
 }
 
 .vg-btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 36px rgba(16, 185, 154, 0.44);
+  box-shadow: 0 14px 36px rgba(78, 154, 111, 0.48);
 }
 
 .vg-btn-ghost {
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  color: #fff;
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(246, 243, 234, 0.36);
+  color: var(--ink);
+  background: rgba(246, 243, 234, 0.04);
 }
 
 .vg-btn-ghost:hover {
   border-color: var(--accent-bright);
-  background: rgba(16, 185, 154, 0.12);
+  background: rgba(78, 154, 111, 0.18);
   transform: translateY(-2px);
 }
 
 .vg-btn-dark {
-  background: #0A1413;
-  color: #fff;
+  background: #163325;
+  color: #FAF8F2;
 }
 
 .vg-btn-dark:hover {
-  background: #10B99A;
+  background: #397D58;
   transform: translateY(-2px);
 }
 
@@ -306,11 +319,11 @@ button {
 }
 
 .vg-header.scrolled {
-  background: rgba(0, 0, 0, 0.84);
+  background: rgba(16, 38, 28, 0.9);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   padding: 12px 0;
-  border-bottom-color: rgba(255, 255, 255, 0.08);
+  border-bottom-color: rgba(228, 238, 226, 0.12);
 }
 
 .vg-header-in {
@@ -410,7 +423,7 @@ button {
 
 .vg-icon-circle:hover {
   border-color: var(--accent-bright);
-  background: rgba(16, 185, 154, 0.14);
+  background: rgba(78, 154, 111, 0.22);
 }
 
 .vg-icon-circle svg {
@@ -429,8 +442,8 @@ button {
   height: 18px;
   padding: 0 4px;
   border-radius: 999px;
-  background: var(--accent);
-  color: #000;
+  background: var(--gold);
+  color: #10241A;
   font-size: 10px;
   font-weight: 800;
   display: inline-flex;
@@ -452,7 +465,7 @@ button {
 
 .vg-menu-btn:hover {
   border-color: var(--accent-bright);
-  background: rgba(16, 185, 154, 0.16);
+  background: rgba(78, 154, 111, 0.24);
 }
 
 .vg-menu-btn svg {
@@ -469,8 +482,8 @@ button {
   position: fixed;
   inset: 0;
   z-index: 2500;
-  background-color: #020708;
-  background-image: radial-gradient(circle at 75% 25%, rgba(16, 185, 154, 0.22) 0%, rgba(2, 8, 9, 0.96) 55%, #000 100%);
+  background-color: #10241A;
+  background-image: radial-gradient(circle at 75% 25%, rgba(78, 154, 111, 0.34) 0%, rgba(19, 43, 32, 0.96) 54%, #0E2017 100%);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.2s ease, visibility 0.2s;
@@ -583,8 +596,8 @@ button {
 }
 
 .vg-ml-card:hover {
-  border-color: var(--accent);
-  background: rgba(16, 185, 154, 0.09);
+  border-color: var(--accent-bright);
+  background: rgba(78, 154, 111, 0.18);
   transform: translateY(-2px);
 }
 
@@ -626,7 +639,7 @@ button {
   position: fixed;
   inset: 0;
   z-index: 2550;
-  background: rgba(0, 0, 0, 0.92);
+  background: rgba(14, 33, 24, 0.94);
   backdrop-filter: blur(18px);
   display: none;
   align-items: flex-start;
@@ -684,8 +697,8 @@ button {
 }
 
 .vg-search-item:hover {
-  border-color: var(--accent);
-  background: rgba(16, 185, 154, 0.1);
+  border-color: var(--accent-bright);
+  background: rgba(78, 154, 111, 0.18);
 }
 
 .vg-search-item img {
@@ -703,7 +716,7 @@ button {
 .vg-hero {
   position: relative;
   min-height: 100svh;
-  background: #000000;
+  background: radial-gradient(ellipse 78% 66% at 50% 42%, #26513C 0%, #173426 50%, #10241A 100%);
   display: flex;
   align-items: stretch;
   padding: 96px 0 42px;
@@ -715,8 +728,8 @@ button {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 48%, rgba(16, 185, 154, 0.16) 0%, rgba(11, 80, 74, 0.08) 32%, transparent 62%),
-    radial-gradient(circle at 56% 42%, rgba(213, 177, 112, 0.14) 0%, transparent 36%);
+    radial-gradient(circle at 50% 46%, rgba(126, 200, 152, 0.22) 0%, rgba(36, 87, 61, 0.14) 36%, transparent 66%),
+    radial-gradient(circle at 56% 40%, rgba(223, 192, 129, 0.2) 0%, transparent 40%);
   pointer-events: none;
 }
 
@@ -771,10 +784,10 @@ button {
 
 .vg-hero-orb-glow {
   position: absolute;
-  width: 66%;
-  height: 66%;
+  width: 68%;
+  height: 68%;
   border-radius: 50%;
-  background: radial-gradient(circle at 42% 38%, rgba(233, 206, 150, 0.42) 0%, rgba(16, 185, 154, 0.24) 48%, rgba(0, 0, 0, 0) 74%);
+  background: radial-gradient(circle at 44% 38%, rgba(241, 220, 173, 0.44) 0%, rgba(110, 184, 138, 0.28) 48%, rgba(16, 36, 26, 0) 74%);
   filter: blur(18px);
   pointer-events: none;
 }
@@ -808,7 +821,7 @@ button {
   position: relative;
   z-index: 3;
   height: 84%;
-  filter: drop-shadow(0 28px 46px rgba(16, 185, 154, 0.28));
+  filter: drop-shadow(0 28px 46px rgba(16, 46, 31, 0.56));
 }
 
 .vg-hero-trio img:nth-child(3) {
@@ -841,11 +854,11 @@ button {
 
 .vg-hero-sub {
   margin: 0;
-  font-size: clamp(18px, 1.75vw, 23.5px);
+  font-size: clamp(17px, 1.62vw, 22px);
   font-weight: 300;
   line-height: 1.44;
-  color: rgba(255, 255, 255, 0.9);
-  max-width: 620px;
+  color: rgba(248, 246, 239, 0.92);
+  max-width: 680px;
 }
 
 .vg-hero-sub b {
@@ -889,9 +902,9 @@ button {
 
 .vg-spot-tab.dang,
 .vg-spot-tab:hover {
-  color: #fff;
-  background: rgba(16, 185, 154, 0.22);
-  box-shadow: inset 0 0 0 1px var(--accent);
+  color: #FAF8F2;
+  background: rgba(78, 154, 111, 0.28);
+  box-shadow: inset 0 0 0 1px var(--accent-bright);
 }
 
 .vg-spot-panel {
@@ -995,7 +1008,7 @@ button {
   width: 280px;
   height: 280px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(16, 185, 154, 0.22) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(143, 212, 164, 0.28) 0%, rgba(223, 192, 129, 0.1) 48%, transparent 72%);
   pointer-events: none;
 }
 
@@ -1061,9 +1074,9 @@ button {
   position: relative;
   padding: 132px 0;
   background:
-    radial-gradient(ellipse 75% 65% at 72% 48%, rgba(168, 128, 56, 0.22) 0%, rgba(12, 58, 50, 0.16) 44%, #000000 84%),
-    #000000;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+    radial-gradient(ellipse 75% 65% at 72% 48%, rgba(223, 192, 129, 0.22) 0%, rgba(44, 98, 69, 0.28) 46%, #132A1F 84%),
+    #132A1F;
+  border-top: 1px solid rgba(228, 238, 226, 0.1);
 }
 
 .vg-manifesto-body {
@@ -1097,7 +1110,7 @@ button {
    5. TINH HOA GIAO THOA — CHIA CỘT BẤT ĐỐI XỨNG + MOSAIC ẢNH THẬT (VIGO-CLEAN-02)
    ========================================================================== */
 .vg-editorial {
-  background: #000;
+  background: linear-gradient(180deg, #163225 0%, #12291E 100%);
   padding: 90px 0 80px;
 }
 
@@ -1158,8 +1171,8 @@ button {
   position: relative;
   border-radius: 6px;
   overflow: hidden;
-  background: #0A1415;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1B3B2B;
+  border: 1px solid rgba(228, 238, 226, 0.14);
 }
 
 .vg-mosaic-tile img {
@@ -1179,7 +1192,7 @@ button {
 
 .vg-mosaic-ribbon {
   grid-column: 1 / -1;
-  background: linear-gradient(90deg, #095C4F, #10B99A, #095C4F);
+  background: linear-gradient(90deg, #215239, #4B956B, #215239);
   padding: 10px 0;
   overflow: hidden;
   border-radius: 4px;
@@ -1205,7 +1218,7 @@ button {
    6. 4 THẺ CHỒNG TOÀN CHIỀU RỘNG CHO 4 DÒNG SẢN PHẨM (VIGO-CLEAN-03, 04, 05)
    ========================================================================== */
 .vg-stack-sec {
-  background: #000;
+  background: #12291E;
   padding: 96px 0 40px;
 }
 
@@ -1245,32 +1258,32 @@ button {
 .vg-brand-card:nth-child(3) { top: 126px; }
 .vg-brand-card:nth-child(4) { top: 146px; }
 
-/* Card 1: Son nước hoa vùng kín — Obsidian & Velvet Glow */
+/* Card 1: Son nước hoa vùng kín — Deep Botanical Forest & Rosewood Velvet */
 .vg-bc-son {
   background:
-    radial-gradient(circle at 76% 48%, rgba(178, 35, 41, 0.32) 0%, rgba(18, 8, 12, 0.92) 52%, #070607 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #fff;
+    radial-gradient(circle at 76% 48%, rgba(164, 62, 68, 0.36) 0%, rgba(26, 56, 42, 0.94) 54%, #152E22 100%);
+  border: 1px solid rgba(228, 238, 226, 0.2);
+  color: #FAF8F2;
 }
 
-/* Card 2: Kem làm hồng Obaria Bloom — Radiant White Studio (VIGO NANOMD style) */
+/* Card 2: Kem làm hồng Obaria Bloom — Warm Botanical Blossom Cream */
 .vg-bc-bloom {
   background:
-    radial-gradient(circle at 75% 50%, rgba(244, 200, 212, 0.36) 0%, rgba(255, 255, 255, 0.98) 54%),
-    #FFFFFF;
-  color: #121817;
+    radial-gradient(circle at 75% 50%, rgba(244, 206, 214, 0.34) 0%, rgba(252, 250, 245, 0.98) 56%),
+    #FCFAF5;
+  color: #162B20;
 }
 
-/* Card 3: Miếng dán đau bụng kinh — Silky Herbal Ivory-Silver */
+/* Card 3: Miếng dán đau bụng kinh — Warm Herbal Apothecary Linen */
 .vg-bc-miengdan {
-  background: linear-gradient(130deg, #F3EFE8 0%, #FFFFFF 52%, #E3EDE8 100%);
-  color: #13221C;
+  background: linear-gradient(130deg, #F1ECE0 0%, #FAF8F1 52%, #DFECE2 100%);
+  color: #162B20;
 }
 
-/* Card 4: Bộ sản phẩm tẩy lông — Mineral White & Herbal Emerald (VIGO BABÉ style) */
+/* Card 4: Bộ sản phẩm tẩy lông — Mineral Linen & Lush Herbal Forest */
 .vg-bc-taylong {
-  background: linear-gradient(100deg, #F5F8F6 0%, #EEF4F1 39%, #107A5F 47%, #09523F 100%);
-  color: #11231D;
+  background: linear-gradient(100deg, #F5F6EF 0%, #EDF2EA 39%, #255C40 47%, #173F2B 100%);
+  color: #152B20;
 }
 
 .vg-bc-logo-row {
@@ -1468,15 +1481,15 @@ button {
 .vg-marquee-link {
   display: block;
   padding: 46px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  background: #000;
+  border-top: 1px solid rgba(228, 238, 226, 0.14);
+  border-bottom: 1px solid rgba(228, 238, 226, 0.14);
+  background: #10241A;
   overflow: hidden;
   transition: background 0.3s ease;
 }
 
 .vg-marquee-link:hover {
-  background: rgba(16, 185, 154, 0.08);
+  background: rgba(78, 154, 111, 0.18);
 }
 
 .vg-marquee-track {
@@ -1698,7 +1711,7 @@ button {
 
 .vg-press-pill:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(16, 185, 154, 0.26);
+  box-shadow: 0 12px 30px rgba(78, 154, 111, 0.34);
 }
 
 .vg-press-pill img {
@@ -1712,9 +1725,9 @@ button {
    9. TIN TỨC, PHÓNG SỰ VTV9 & KIẾN THỨC (CHUẨN VIGO-CLEAN-08 / VIGO-PDP-04)
    ========================================================================== */
 .vg-news {
-  background: #000;
+  background: #12291E;
   padding: 96px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(228, 238, 226, 0.12);
 }
 
 .vg-news-head {
@@ -1743,7 +1756,7 @@ button {
   overflow: hidden;
   aspect-ratio: 16 / 10;
   border: 1px solid var(--line);
-  background: #081213;
+  background: #173426;
 }
 
 .vg-vtv-cover {
@@ -1772,8 +1785,8 @@ button {
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  border: 1.5px solid #fff;
-  background: rgba(16, 185, 154, 0.88);
+  border: 1.5px solid #FAF8F2;
+  background: rgba(54, 128, 86, 0.9);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1868,8 +1881,8 @@ button {
   border-radius: 8px;
   overflow: hidden;
   aspect-ratio: 16 / 10.5;
-  background: #0D1617;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #1A3A2B;
+  border: 1px solid rgba(228, 238, 226, 0.14);
 }
 
 .vg-news-thumb img {
@@ -1908,7 +1921,7 @@ button {
   position: relative;
   padding: 130px 0 140px;
   background:
-    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(12, 92, 86, 0.34) 0%, rgba(4, 15, 19, 0.8) 54%, #000 100%);
+    radial-gradient(ellipse 88% 72% at 50% 100%, rgba(78, 154, 111, 0.36) 0%, rgba(24, 54, 39, 0.88) 54%, #11261C 100%);
   overflow: hidden;
 }
 
@@ -1944,9 +1957,9 @@ button {
 
 .vg-footer-marquee {
   padding: 26px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: #000;
+  border-top: 1px solid rgba(228, 238, 226, 0.14);
+  border-bottom: 1px solid rgba(228, 238, 226, 0.14);
+  background: #0F2319;
   overflow: hidden;
 }
 
@@ -1975,7 +1988,7 @@ button {
 }
 
 .vg-footer {
-  background: #000;
+  background: #0D1F16;
   padding: 72px 0 42px;
 }
 
@@ -2247,7 +2260,7 @@ button {
 
 /* Thanh tìm kiếm & Lọc dòng sản phẩm chuẩn vigo-sub2-02.png */
 .vg-catalog-sec {
-  background: #000;
+  background: #12291E;
   padding: 56px 0 96px;
 }
 
@@ -2312,8 +2325,8 @@ button {
 .vg-line-pill.chon,
 .vg-line-pill:hover {
   border-color: var(--accent-bright);
-  background: rgba(16, 185, 154, 0.14);
-  color: #fff;
+  background: rgba(78, 154, 111, 0.24);
+  color: #FAF8F2;
 }
 
 /* Lưới 4 cột sản phẩm nổi không khung trắng (CHUẨN VIGO-SUB2-02.PNG) */
@@ -2342,8 +2355,8 @@ button {
 
 .vg-prod-card:hover {
   background:
-    radial-gradient(circle at 50% 30%, rgba(16, 185, 154, 0.18) 0%, rgba(5, 18, 22, 0.9) 70%);
-  border-color: rgba(16, 185, 154, 0.42);
+    radial-gradient(circle at 50% 30%, rgba(78, 154, 111, 0.26) 0%, rgba(22, 49, 36, 0.94) 72%);
+  border-color: rgba(143, 212, 164, 0.48);
   transform: translateY(-4px);
 }
 
@@ -2440,7 +2453,7 @@ button {
   left: 0;
   right: 0;
   z-index: 1250;
-  background: rgba(4, 10, 11, 0.94);
+  background: rgba(15, 36, 26, 0.95);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
   padding: 12px 0;
@@ -2470,7 +2483,7 @@ button {
 }
 
 .vg-pdp-hero {
-  background: #000;
+  background: linear-gradient(180deg, #163325 0%, #12291E 100%);
   padding: 122px 0 84px;
 }
 
@@ -2533,7 +2546,7 @@ button {
 
 .vg-pdp-nav:hover {
   border-color: var(--accent-bright);
-  background: rgba(16, 185, 154, 0.16);
+  background: rgba(78, 154, 111, 0.24);
 }
 
 .vg-pdp-prev { left: 0; }
@@ -2670,7 +2683,7 @@ button {
 .vg-goi-item.dang,
 .vg-goi-item:hover {
   border-color: var(--accent-bright);
-  background: rgba(16, 185, 154, 0.12);
+  background: rgba(78, 154, 111, 0.22);
 }
 
 .vg-goi-item b { display: block; font-size: 14px; color: #fff; }
@@ -2857,7 +2870,7 @@ button {
    ========================================================================== */
 .vg-page-sec {
   padding: 68px 0 96px;
-  background: #000;
+  background: #12291E;
 }
 
 .vg-blog-grid {
@@ -3042,7 +3055,7 @@ button {
   outline: 0;
 }
 
-.vg-form select option { background: #0A1415; color: #fff; }
+.vg-form select option { background: #142D21; color: #FAF8F2; }
 .vg-form input:focus, .vg-form select:focus, .vg-form textarea:focus { border-color: var(--accent-bright); }
 
 .vg-info-grid {
@@ -3132,7 +3145,7 @@ button {
 .vg-lb {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.92);
+  background: rgba(12, 29, 21, 0.94);
   z-index: 2100;
   display: none;
   align-items: center;
@@ -3166,9 +3179,9 @@ button {
   left: 50%;
   bottom: 28px;
   transform: translate(-50%, 16px);
-  background: #0B2622;
-  border: 1px solid var(--accent);
-  color: #fff;
+  background: #1B422F;
+  border: 1px solid var(--accent-bright);
+  color: #FAF8F2;
   padding: 12px 22px;
   border-radius: 999px;
   font-size: 13.5px;
@@ -3216,27 +3229,27 @@ button {
 .vg-concierge-panel a {
   padding: 10px 18px;
   border-radius: 999px;
-  background: rgba(8, 22, 22, 0.94);
+  background: rgba(18, 43, 31, 0.96);
   border: 1px solid var(--line-accent);
-  color: #fff;
+  color: #FAF8F2;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 10px 24px rgba(10, 24, 17, 0.55);
 }
 
 .vg-concierge-panel a:hover {
   background: var(--accent);
-  color: #000;
+  color: #0E2118;
 }
 
 .vg-concierge-orb {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #24D3B4 0%, #0E8A74 75%);
-  color: #fff;
-  box-shadow: 0 0 0 7px rgba(16, 185, 154, 0.22), 0 12px 28px rgba(16, 185, 154, 0.42);
+  background: radial-gradient(circle at 35% 30%, #64B887 0%, #276544 75%);
+  color: #FAF8F2;
+  box-shadow: 0 0 0 7px rgba(78, 154, 111, 0.26), 0 12px 28px rgba(39, 101, 68, 0.48);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3273,7 +3286,7 @@ button {
   }
 
   .vg-bc-taylong {
-    background: linear-gradient(180deg, #F5F8F6 0%, #EEF4F1 67%, #107A5F 72%, #09523F 100%);
+    background: linear-gradient(180deg, #F5F6EF 0%, #EDF2EA 67%, #255C40 72%, #173F2B 100%);
   }
 
   .vg-spot-stage { grid-template-columns: 1fr; gap: 18px; }
