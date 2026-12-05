@@ -225,7 +225,7 @@
         if (gocEl) { gocEl.textContent = fmtVnd(goc); gocEl.style.display = goc > g ? '' : 'none'; }
         if (saveEl) {
           const tk = goc - g;
-          saveEl.textContent = tk > 0 ? `Tiết kiệm ${fmtVnd(tk)} · Freeship` : 'Freeship toàn quốc';
+          saveEl.textContent = tk > 0 ? `Tiết kiệm ${fmtVnd(tk)} · Miễn phí giao hàng` : 'Miễn phí giao hàng toàn quốc';
         }
         buyBtns.forEach(el => {
           el.dataset.slug = btn.dataset.goiSlug;
@@ -305,20 +305,20 @@
       if (sumCount) sumCount.textContent = String(count);
       if (sumTotal) sumTotal.textContent = total ? fmtVnd(total) : (count ? 'Liên hệ báo giá' : '0đ');
       if (!g.length) {
-        cartList.innerHTML = `<div class="vg-info-card"><h3>Giỏ hàng đang trống</h3><p>Khám phá 4 dòng sản phẩm chính hãng Obaria với Freeship toàn quốc và đóng gói che tên kín đáo.</p><div style="margin-top:16px"><a class="vg-btn vg-btn-primary" href="${ROOT}san-pham/index.html">Xem danh mục sản phẩm</a></div></div>`;
+        cartList.innerHTML = `<div class="vg-info-card"><h3>Giỏ hàng đang trống</h3><p>Khám phá 4 dòng sản phẩm chính hãng Obaria với miễn phí giao hàng toàn quốc và đóng gói che tên kín đáo.</p><div style="margin-top:16px"><a class="vg-btn vg-btn-primary" href="${ROOT}san-pham/index.html">Xem danh mục sản phẩm</a></div></div>`;
         return;
       }
       cartList.innerHTML = g.map((x, i) => `
         <div class="vg-cart-row">
           <img src="${ROOT}anh/${x.anh}" alt="${x.ten}">
           <div>
-            <b style="font-size:15px;color:#fff">${x.ten}</b>
-            <div style="font-size:12.5px;color:var(--ink-muted);margin:4px 0">${x.qc}</div>
-            <div style="font-size:15px;font-weight:700;color:var(--gold-soft)">${x.gia ? fmtVnd(x.gia) : 'Liên hệ báo giá'}</div>
+            <b style="font-size:15px;color:#163325">${x.ten}</b>
+            <div style="font-size:12.5px;color:#5A7063;margin:4px 0">${x.qc}</div>
+            <div style="font-size:15px;font-weight:700;color:#9A702A">${x.gia ? fmtVnd(x.gia) : 'Liên hệ báo giá'}</div>
           </div>
           <div style="display:flex;align-items:center;gap:12px">
             <div class="vg-qty"><button type="button" data-gi="${i}" data-d="-1">−</button><span>${x.sl}</span><button type="button" data-gi="${i}" data-d="1">+</button></div>
-            <button type="button" data-del="${i}" style="font-size:12.5px;color:var(--ink-muted);text-decoration:underline">Xóa</button>
+            <button type="button" data-del="${i}" style="font-size:12.5px;color:#5A7063;text-decoration:underline">Xóa</button>
           </div>
         </div>
       `).join('');
@@ -343,11 +343,11 @@
     const sumPay = document.getElementById('vg-checkout-total');
     const g = readCart();
     const total = g.reduce((s, x) => s + (+x.gia || 0) * (x.sl || 1), 0);
-    if (sumPay) sumPay.textContent = total ? fmtVnd(total) : 'Xác nhận qua Hotline 0886.086.515';
+    if (sumPay) sumPay.textContent = total ? fmtVnd(total) : 'Xác nhận qua đường dây nóng 0886.086.515';
     if (sumBox) {
       sumBox.innerHTML = g.length
-        ? g.map(x => `<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span>${x.ten} × <b>${x.sl}</b></span><b style="color:var(--gold-soft);white-space:nowrap">${x.gia ? fmtVnd(x.gia * (x.sl || 1)) : 'Liên hệ'}</b></div>`).join('')
-        : `<p style="font-size:13.5px;color:var(--ink-muted)">Giỏ hàng chưa có sản phẩm. <a href="${ROOT}san-pham/index.html" style="color:var(--accent-bright);font-weight:700">Chọn sản phẩm →</a></p>`;
+        ? g.map(x => `<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(22,51,37,0.12);font-size:13.5px;color:#163325"><span>${x.ten} × <b>${x.sl}</b></span><b style="color:#9A702A;white-space:nowrap">${x.gia ? fmtVnd(x.gia * (x.sl || 1)) : 'Liên hệ'}</b></div>`).join('')
+        : `<p style="font-size:13.5px;color:#5A7063">Giỏ hàng chưa có sản phẩm. <a href="${ROOT}san-pham/index.html" style="color:#21573B;font-weight:700">Chọn sản phẩm →</a></p>`;
     }
     checkoutForm.addEventListener('submit', e => {
       e.preventDefault();
@@ -389,11 +389,11 @@
     const selChan = document.getElementById('vg-loc-channel');
     const resBox = document.getElementById('vg-loc-results');
     const LOC_DATA = [
-      { city: 'hanoi', channel: 'umibio', title: 'Trụ sở chính — Công ty TNHH Dược Mỹ Phẩm UMIBIO', desc: 'Biệt thự 8 Lô 1 Khu nhà ở Nam Thắng, Phường Đại Mỗ, Thành phố Hà Nội · Hotline: 0886.086.515' },
+      { city: 'hanoi', channel: 'umibio', title: 'Trụ sở chính — Công ty TNHH Dược Mỹ Phẩm UMIBIO', desc: 'Biệt thự 8 Lô 1 Khu nhà ở Nam Thắng, Phường Đại Mỗ, Thành phố Hà Nội · Điện thoại: 0886.086.515' },
       { city: 'all', channel: 'pharmacy', title: 'Hệ thống Chuỗi Nhà thuốc Central Pharmacy', desc: 'Obaria chính thức phân phối tại hệ thống chuỗi nhà thuốc Central Pharmacy (được Báo Thanh Niên đưa tin).' },
-      { city: 'all', channel: 'online', title: 'Website obaria.com & Kênh trực tuyến chính hãng (Freeship toàn quốc)', desc: 'Đặt hàng tại obaria.com, Hotline 0886.086.515, Shopee Mall / TikTok Shop Obaria Việt Nam — Giao 2–4 ngày, đóng gói che tên sản phẩm.' },
-      { city: 'hcm', channel: 'online', title: 'Khu vực TP. Hồ Chí Minh & Các tỉnh phía Nam', desc: 'Giao hàng chính hãng COD kiểm hàng và tư vấn kín đáo qua Messenger m.me/obariavietnam hoặc Zalo 0886.086.515.' },
-      { city: 'danang', channel: 'online', title: 'Khu vực Đà Nẵng & Miền Trung', desc: 'Freeship toàn bộ đơn hàng trực tiếp từ kho tổng Công ty TNHH Dược Mỹ Phẩm UMIBIO.' }
+      { city: 'all', channel: 'online', title: 'Trang chủ obaria.com & Kênh trực tuyến chính hãng (Miễn phí giao hàng)', desc: 'Đặt hàng tại obaria.com, đường dây nóng 0886.086.515, gian hàng chính hãng Obaria Việt Nam — Giao 2–4 ngày, đóng gói che tên sản phẩm.' },
+      { city: 'hcm', channel: 'online', title: 'Khu vực TP. Hồ Chí Minh & Các tỉnh phía Nam', desc: 'Giao hàng chính hãng, kiểm hàng trước khi thanh toán và tư vấn kín đáo qua Messenger m.me/obariavietnam hoặc Zalo 0886.086.515.' },
+      { city: 'danang', channel: 'online', title: 'Khu vực Đà Nẵng & Miền Trung', desc: 'Miễn phí giao hàng toàn bộ đơn hàng trực tiếp từ kho tổng Công ty TNHH Dược Mỹ Phẩm UMIBIO.' }
     ];
     const renderLoc = () => {
       const c = selCity ? selCity.value : 'all';
