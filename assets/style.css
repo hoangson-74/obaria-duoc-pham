@@ -396,16 +396,17 @@ button {
 
 .vg-brand-meta b {
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #fff;
+  white-space: nowrap;
 }
 
 .vg-brand-meta small {
-  font-size: 9.5px;
-  letter-spacing: 0.2em;
+  font-size: 9px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent-bright);
   margin-top: 2px;
@@ -414,7 +415,7 @@ button {
 .vg-quick-nav {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 22px;
 }
 
 .vg-quick-nav a {
@@ -792,9 +793,9 @@ button {
 .vg-hero-display {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(44px, 5.4vw, 80px);
+  font-size: clamp(42px, 4.9vw, 72px);
   font-weight: 300;
-  line-height: 0.96;
+  line-height: 0.98;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: #fff;
@@ -802,10 +803,10 @@ button {
 
 .vg-hero-center {
   position: absolute;
-  left: 47.5%;
-  top: 42%;
+  left: 50%;
+  top: 46.5%;
   transform: translate(-50%, -50%);
-  width: clamp(280px, 30vw, 415px);
+  width: clamp(380px, 38vw, 540px);
   aspect-ratio: 1;
   display: flex;
   align-items: center;
@@ -815,20 +816,21 @@ button {
 
 .vg-orbit-svg {
   position: absolute;
-  inset: -6%;
-  width: 112%;
-  height: 112%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
   pointer-events: none;
-  animation: vgSpin 64s linear infinite;
+  animation: vgSpin 72s linear infinite;
 }
 
 .vg-hero-orb-glow {
   position: absolute;
-  width: 68%;
-  height: 68%;
+  width: 72%;
+  height: 72%;
   border-radius: 50%;
-  background: radial-gradient(circle at 44% 38%, rgba(241, 220, 173, 0.44) 0%, rgba(110, 184, 138, 0.28) 48%, rgba(16, 36, 26, 0) 74%);
-  filter: blur(18px);
+  background: radial-gradient(circle at 50% 50%, rgba(241, 220, 173, 0.42) 0%, rgba(110, 184, 138, 0.28) 48%, rgba(16, 36, 26, 0) 74%);
+  filter: blur(20px);
   pointer-events: none;
 }
 
@@ -836,43 +838,43 @@ button {
   position: relative;
   z-index: 3;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   gap: 0;
-  width: 78%;
-  height: 76%;
+  width: 100%;
+  height: 100%;
 }
 
 .vg-hero-trio img {
-  height: 76%;
+  height: 54%;
   width: auto;
   object-fit: contain;
-  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.78));
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.65));
   transition: transform 0.55s var(--ease);
 }
 
 .vg-hero-trio img:nth-child(1) {
-  transform: translateX(18%) translateY(6%) rotate(-5deg);
-  height: 68%;
-  opacity: 0.94;
+  transform: translateX(18%) translateY(3%) rotate(-5deg);
+  height: 53%;
+  opacity: 0.95;
 }
 
 .vg-hero-trio img:nth-child(2) {
   position: relative;
   z-index: 3;
-  height: 84%;
+  height: 66%;
   filter: drop-shadow(0 28px 46px rgba(16, 46, 31, 0.56));
 }
 
 .vg-hero-trio img:nth-child(3) {
-  transform: translateX(-18%) translateY(6%) rotate(5deg);
-  height: 68%;
-  opacity: 0.94;
+  transform: translateX(-18%) translateY(3%) rotate(5deg);
+  height: 53%;
+  opacity: 0.95;
 }
 
-.vg-hero-center:hover .vg-hero-trio img:nth-child(1) { transform: translateX(10%) translateY(2%) rotate(-8deg); }
-.vg-hero-center:hover .vg-hero-trio img:nth-child(2) { transform: translateY(-8px) scale(1.03); }
-.vg-hero-center:hover .vg-hero-trio img:nth-child(3) { transform: translateX(-10%) translateY(2%) rotate(8deg); }
+.vg-hero-center:hover .vg-hero-trio img:nth-child(1) { transform: translateX(10%) translateY(0%) rotate(-8deg); }
+.vg-hero-center:hover .vg-hero-trio img:nth-child(2) { transform: translateY(-6px) scale(1.03); }
+.vg-hero-center:hover .vg-hero-trio img:nth-child(3) { transform: translateX(-10%) translateY(0%) rotate(8deg); }
 
 .vg-hero-mid-right {
   position: relative;
@@ -1722,11 +1724,11 @@ button {
 }
 
 .vg-vision-orbit .vg-orbit-svg {
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
-  width: 420px;
-  height: 420px;
-  opacity: 0.52;
+  inset: 0;
+  margin: auto;
+  width: 450px;
+  height: 450px;
+  opacity: 0.56;
   animation: none;
 }
 
@@ -2264,7 +2266,7 @@ button {
 
 .vg-top3-visual {
   position: relative;
-  height: 276px;
+  height: 296px;
   width: 100%;
   display: flex;
   align-items: center;
@@ -2275,9 +2277,9 @@ button {
 .vg-top3-card.center .vg-orbit-svg {
   inset: 0;
   margin: auto;
-  width: 276px;
-  height: 276px;
-  opacity: 0.82;
+  width: 296px;
+  height: 296px;
+  opacity: 0.85;
 }
 
 .vg-top3-visual img {
@@ -3469,7 +3471,7 @@ button {
   }
 
   .vg-hero-display {
-    font-size: 36px;
+    font-size: 32px;
   }
 
   .vg-hero-center {
@@ -3477,25 +3479,25 @@ button {
     left: auto;
     top: auto;
     transform: none;
-    margin: 2px auto;
-    width: 210px;
-    height: 210px;
+    margin: 0 auto;
+    width: 274px;
+    height: 274px;
     aspect-ratio: auto;
   }
 
   .vg-hero-trio {
     width: 100%;
-    height: 196px;
+    height: 100%;
     align-items: center;
   }
 
   .vg-hero-trio img {
-    height: 150px;
+    height: 148px;
   }
 
   .vg-hero-trio img:nth-child(1),
   .vg-hero-trio img:nth-child(3) {
-    height: 140px;
+    height: 146px;
   }
 
   .vg-hero-trio img:nth-child(2) {
@@ -3513,7 +3515,7 @@ button {
     gap: 12px;
   }
 
-  .vg-hero-sub { font-size: 15.5px; line-height: 1.4; }
+  .vg-hero-sub { font-size: 14.5px; line-height: 1.45; }
   .vg-stamp-down-wrap { width: 64px; height: 64px; }
   .vg-stamp-down-wrap .vg-stamp-ring { width: 64px; height: 64px; }
   .vg-stamp-down-arrow { top: -4px; height: 38px; }
