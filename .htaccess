@@ -10,4 +10,3 @@ RewriteRule ^san-pham/kem-duong-hong-vung-kin/?$ /san-pham/kem-lam-hong-vung-kin
 RewriteRule ^san-pham/kem-tay-long/?$ /san-pham/bo-san-pham-tay-long/ [R=301,L]
 RewriteRule ^shop/?$ /san-pham/ [R=301,L]
 RewriteRule ^hoi-dap/?$ /faq-cau-hoi-thuong-gap/ [R=301,L]
-RewriteRule ^tai-khoan/?$ /lien-he/ [R=301,L]
